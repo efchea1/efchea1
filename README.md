@@ -41,7 +41,7 @@ Before founding Lexify Health, I built automated QC pipelines across millions of
 
 **I founded [Lexify Health](https://lexify.health) to solve a problem I lived for 7 years.**
 
-Clinical data scientists spend hours, sometimes days, manually translating a medical policy document into production SQL. Lexify does it within minutes.
+Clinical data scientists spend hours, sometimes days, manually translating a medical policy document into production SQL. Lexify drafts the SQL and supporting documents within minutes, ready for expert review.
 
 > Selected to pitch Lexify Health at **Walleye Tank 2026** · MN Cup 2026 Applicant (Life Science/Health IT) · VIP Invitation - Convene Conference
 
@@ -98,7 +98,7 @@ Large-scale Alzheimer's heterogeneity analysis using plasma biomarkers, ATN endo
 ---
 
 ### 🤖 RAG Automation Agent - Enterprise IT Operations
-A publicly deployed RAG agent that ingests PDF/DOCX/HTML documents into a vector database plus hybrid keyword search, then runs a full agentic pipeline: query rewriting, grounded/cited retrieval, triage classification, guided-remediation runbook matching with human-approval gates, and downstream automation into ServiceNow, Microsoft Graph, and Power Automate. Exposed as a Python library, CLI, and authenticated REST API. 50 passing tests, dry-run-by-default on every mutating integration, and a governance layer (PII redaction, structured audit log, API key auth + rate limiting).
+A publicly deployed RAG agent that ingests PDF/DOCX/HTML documents into a vector database plus hybrid keyword search, then runs a full agentic pipeline: query rewriting, grounded/cited retrieval, triage classification, guided-remediation runbook matching with human-approval gates, and downstream automation into ServiceNow, Microsoft Graph, and Power Automate. Exposed as a Python library, CLI, and authenticated REST API. 56 passing tests, dry-run-by-default on every mutating integration, and a governance layer (PII redaction, structured audit log, API key auth + rate limiting).
 
 **Tech:** Python · Streamlit · FastAPI · ChromaDB · BM25/TF-IDF Hybrid Retrieval · Anthropic/OpenAI/Azure OpenAI · Microsoft Graph · ServiceNow API · Power Automate · AWS · Azure · pytest
 
