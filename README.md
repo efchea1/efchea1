@@ -201,6 +201,6 @@ Licensing varies by project:
 
 <div align="center">
 
-**[lexify.health](https://lexify.health) · [LinkedIn](https://www.linkedin.com/in/emmanuel-fle-chea) · [Google Scholar](https://scholar.google.com/citations?user=UeIJ3uQAAAAJ)**
+**[lexify.health](https://lexify.health) · [LinkedIn](https://www.linkedin.com/in/emmanuel-fle-chea) · [Google Scholar](https://scholar.google.com/citations?user=UeIJ3uQAAAAJ) · [X](https://x.com/EmmanuelFleChea)**
 
 </div>
