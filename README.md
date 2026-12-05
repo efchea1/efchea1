@@ -20,7 +20,7 @@ Before founding Lexify Health, I built automated QC pipelines across millions of
 
 **Speaking:** presented *"Benchmarking AI for Clinical Trial Design: Silent Failures in the RConsortium pharma-skills Skill"* at **R/Pharma 2026**.
 
-**Also:** built and deployed a full **RAG automation agent** for enterprise IT operations (publicly live at [rag-automation-agent.onrender.com](https://rag-automation-agent.onrender.com/), 50 passing tests, documented security/governance layer); independent AI safety researcher (Calibration Blindspot Benchmark, Kaggle AGI Hackathon 2026); and 1st place winner at HeatMap Hackathon 2026, sponsored by the American Burn Association.
+**Also:** built and deployed a full **RAG automation agent** for enterprise IT operations (publicly live at [rag-automation-agent.onrender.com](https://rag-automation-agent.onrender.com/), 56 passing tests, documented security/governance layer); independent AI safety researcher (Calibration Blindspot Benchmark, Kaggle AGI Hackathon 2026); and 1st place winner at HeatMap Hackathon 2026, sponsored by the American Burn Association.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Emmanuel_Fle_Chea-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/emmanuel-fle-chea)
 [![Google Scholar](https://img.shields.io/badge/Google_Scholar-Profile-4285F4?logo=google-scholar&logoColor=white)](https://scholar.google.com/citations?user=UeIJ3uQAAAAJ)
@@ -98,7 +98,7 @@ Large-scale Alzheimer's heterogeneity analysis using plasma biomarkers, ATN endo
 ---
 
 ### 🤖 RAG Automation Agent - Enterprise IT Operations
-A publicly deployed RAG agent that ingests PDF/DOCX/HTML documents into a vector database plus hybrid keyword search, then runs a full agentic pipeline: query rewriting, grounded/cited retrieval, triage classification, guided-remediation runbook matching with human-approval gates, and downstream automation into ServiceNow, Microsoft Graph, and Power Automate. Exposed as a Python library, CLI, and authenticated REST API. 56 passing tests, dry-run-by-default on every mutating integration, and a governance layer (PII redaction, structured audit log, API key auth + rate limiting).
+A publicly deployed RAG agent that ingests PDF, DOCX, HTML and text documents, retrieves passages with hybrid BM25 + TF-IDF search, and writes cited answers. It then triages issues and proposes remediation behind human-approval gates. Available as a Python library, CLI, authenticated REST API and Streamlit demo. ServiceNow, Microsoft Graph and Power Automate are simulated in the demo. 56 offline tests run on every push, with measured retrieval evaluation. A ChromaDB vector store is built and tested but not yet connected to the agent's query path. Includes a governance layer with PII redaction, a structured audit log, API-key authentication and rate limiting.
 
 **Tech:** Python · Streamlit · FastAPI · ChromaDB · BM25/TF-IDF Hybrid Retrieval · Anthropic/OpenAI/Azure OpenAI · Microsoft Graph · ServiceNow API · Power Automate · AWS · Azure · pytest
 
