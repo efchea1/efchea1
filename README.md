@@ -1,10 +1,10 @@
 # Emmanuel Fle Chea
 
-**Clinical Data Scientist · AI Engineer · AI Evaluation · R/SAS/Python/SQL Statistical Programming (CDISC/ADaM) · Founder & Sole Developer, Lexify Health**
+**Clinical AI / Applied AI Engineer building measured systems, evaluation infrastructure, and advanced agent workflows, grounded in clinical data science and CDISC/ADaM programming.**
 
 **R/Pharma 2026 Speaker · RConsortium pharma-skills Contributor · Kaggle AGI Benchmark · HeatMap 2026 1st Place · TAC Member, MN Community Health Worker Alliance**
 
-> *"Equity lives in the data. I build systems that make it measurable."*
+> *"Equity lives in the data. I build systems that make it measurable, and build agents that can be trusted to act on it."*
 
 📍 California, USA  |  🌍 Liberian-rooted  |  🏥 Building clinical AI and statistical programming tools that actually work in production
 
@@ -17,15 +17,55 @@
 
 ## 👋 About me
 
-I'm a clinical data scientist and AI engineer working where clinical trial data, healthcare AI and technology governance meet. I write R, SAS and Python for clinical data, build CDISC-aligned derivations with the pharmaverse ecosystem, and test whether AI systems can be trusted with regulated clinical work.
+I’m a **clinical AI / applied AI engineer** working at the intersection of clinical trial data, agentic AI systems, and evaluation infrastructure. My work spans:
 
-Before founding Lexify Health, I built automated QC pipelines across millions of EHR records, wrote Medicaid claims logic for large patient populations, and developed LLM evaluation frameworks for healthcare AI.
+- **clinical statistical programming** (CDISC ADaM/SDTM, pharmaverse ecosystem)
+- **AI evaluation** (calibration, equity gaps, silent failures, metacognition)
+- **agent engineering** (LangGraph, MCP, Radar, autonomous refinement loops)
+- **clinical policy automation** (Lexify Health)
 
-**How I work:** every project I publish says what broke and how I fixed it, and checks its own results against hand-labelled data or a rerun. Equity has to be measurable, and so does accuracy.
+I build systems that are **measured**, **auditable**, and **reproducible**, whether they’re clinical trial eligibility engines, multi-agent research workflows, or reliability radars for high‑stakes AI.
+
+Before founding Lexify Health, I built automated QC pipelines across millions of EHR records, wrote Medicaid claims logic for large patient populations, and developed evaluation frameworks for healthcare LLMs.
+
+**How I work:** every project documents what broke, how I fixed it, and how the results were validated. Accuracy and equity must be measurable — not assumed.
 
 ---
 
 ## 📌 Featured projects
+
+### 🧬 ProtoScreen: clinical‑trial eligibility with equity, calibration & silent‑failure detection
+**[Live app](https://protoscreen.streamlit.app/) · [Repository](https://github.com/efchea1/protoscreen)**
+
+Clinical‑trial screeners often look accurate on paper but fail in ways that matter: they miss eligible patients, behave differently across subgroups, or give confidence scores that don’t reflect reality. **ProtoScreen** is a synthetic, fully reproducible evaluation engine built to measure those failure modes directly - accuracy, equity, calibration, and reliability - under real protocol logic.
+
+It generates a controlled cohort of **3,500 synthetic patients**, applies **three original SGLT2‑style protocols** (heart failure, chronic kidney disease, type 2 diabetes), and evaluates multiple screening paths - **rule‑based, template‑based, and LLM‑based** - on a **frozen 500‑patient hold‑out set**. Every decision is scored for accuracy, false‑negative rate, subgroup equity gaps, and calibration error, with isotonic regression fit only on development data.
+
+**Checked, not just built**
+A frozen evaluation contract ensures that extractors and screeners are scored once on the same 500 patients, without relabeling gold.
+The precise extractor is validated against gold labels on a fresh 400‑patient draw, and the synthetic cohort is reproducible byte‑for‑byte (`--check-only`).
+The test suite covers generation bounds, extractor citations, EGFR/eGFR traps, calibration, equity metrics, template vs precise screening, and mocked LLM extraction.
+
+**Honest about failures**
+ProtoScreen documents where screeners break, including the FDA‑noted **template problem**, where binary disease flags (CKD, obesity) silently replace numeric thresholds (eGFR ranges, BMI cutoffs), producing subgroup FNR gaps even in a race‑blind generator.
+It also surfaces calibration errors from fixed confidence schedules and shows how isotonic regression corrects them.
+
+**What’s included**
+- Synthetic cohort generator (3,500 patients, reproducible seeds)
+- Three original SGLT2‑style protocols (HF, CKD, T2D)
+- Rule‑based and LLM extractors with citation validation
+- Precise vs template screening paths for equity and calibration analysis
+- Frozen 500‑patient hold‑out set for reproducible model scoring
+- Full evaluation harness: accuracy, FNR, equity gaps, calibration, isotonic regression
+- Development‑only LLM prompt‑tuning workflow
+- Optional second‑model (LLM2) comparison on the frozen hold‑out
+- Approval‑gated CLI, FastMCP server, and a polished Streamlit demo
+- Schema‑validated inputs, strict Pydantic outputs, and reproducible reports
+
+**Why synthetic?**
+ProtoScreen uses synthetic patients only - controlled logits, fixed seeds, and no real PHI - so protocol logic, extraction reliability, and equity gaps can be studied without clinical data access or privacy constraints.
+
+**Tech:** Python · Synthetic cohort generation · Protocol parsing · Calibration/ECE · Equity metrics · Reliability analysis · MCP · Streamlit · GitHub Actions · pytest
 
 ### 🩺 LeftOut: see who clinical trials shut out
 **[Live app](https://leftout.amplify.app/) · [Repository](https://github.com/efchea1/trial-eligibility-lens)** · Built for the AWS Amplify Your Ideas hackathon
