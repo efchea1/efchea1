@@ -36,7 +36,7 @@ Before founding Lexify Health, I built automated QC pipelines across millions of
 ### 🧬 ProtoScreen: clinical-trial eligibility with equity, calibration & silent-failure detection
 **[Live app](https://protoscreen.streamlit.app/) · [Repository](https://github.com/efchea1/protoscreen)**
 
-ProtoScreen measures whether clinical-trial screeners are accurate, equitable, and well-calibrated. On a frozen 500-patient hold-out, a template baseline that substitutes disease flags for numeric thresholds shut out most gold-eligible patients (CKD FNR 0.82, HF FNR 0.85), while precise and LLM paths recovered gold with FNR 0.0.
+**ProtoScreen** measures whether clinical-trial screeners are accurate, equitable, and well-calibrated. On a frozen 500-patient hold-out, a template baseline that substitutes disease flags for numeric thresholds shut out most gold-eligible patients (CKD FNR 0.82, HF FNR 0.85), while precise and LLM paths recovered gold with FNR 0.0.
 
 It generates a controlled cohort of 3,500 synthetic patients and applies three original SGLT2-style protocols (heart failure, chronic kidney disease, type 2 diabetes). Multiple screening paths — rule-based, template-based, and LLM-based — are evaluated on the frozen hold-out for accuracy, false-negative rate, subgroup equity gaps, and calibration error. Isotonic regression is fit only on development data.
 
@@ -65,6 +65,8 @@ ProtoScreen documents the FDA-noted template problem, where binary disease flags
 Synthetic patients only (controlled logits, fixed seeds, no real PHI) so protocol logic, extraction reliability, and equity gaps can be studied without clinical data access or privacy constraints.
 
 **Tech:** Python · Synthetic cohort generation · Protocol parsing · Calibration/ECE · Equity metrics · MCP · Streamlit · GitHub Actions · pytest
+
+---
 
 ### 🩺 LeftOut: see who clinical trials shut out
 **[Live app](https://leftout.amplify.app/) · [Repository](https://github.com/efchea1/trial-eligibility-lens)** · Built for the AWS Amplify Your Ideas hackathon
