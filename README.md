@@ -33,39 +33,38 @@ Before founding Lexify Health, I built automated QC pipelines across millions of
 ---
 
 ## 📌 Featured projects
-
-### 🧬 ProtoScreen: clinical‑trial eligibility with equity, calibration & silent‑failure detection
+### 🧬 ProtoScreen: clinical-trial eligibility with equity, calibration & silent-failure detection
 **[Live app](https://protoscreen.streamlit.app/) · [Repository](https://github.com/efchea1/protoscreen)**
 
-Clinical‑trial screeners often look accurate on paper but fail in ways that matter: they miss eligible patients, behave differently across subgroups, or give confidence scores that don’t reflect reality. **ProtoScreen** is a synthetic, fully reproducible evaluation engine built to measure those failure modes directly - accuracy, equity, calibration, and reliability - under real protocol logic.
+ProtoScreen measures whether clinical-trial screeners are accurate, equitable, and well-calibrated. On a frozen 500-patient hold-out, a template baseline that substitutes disease flags for numeric thresholds shut out most gold-eligible patients (CKD FNR 0.82, HF FNR 0.85), while precise and LLM paths recovered gold with FNR 0.0.
 
-It generates a controlled cohort of **3,500 synthetic patients**, applies **three original SGLT2‑style protocols** (heart failure, chronic kidney disease, type 2 diabetes), and evaluates multiple screening paths - **rule‑based, template‑based, and LLM‑based** - on a **frozen 500‑patient hold‑out set**. Every decision is scored for accuracy, false‑negative rate, subgroup equity gaps, and calibration error, with isotonic regression fit only on development data.
+It generates a controlled cohort of 3,500 synthetic patients and applies three original SGLT2-style protocols (heart failure, chronic kidney disease, type 2 diabetes). Multiple screening paths — rule-based, template-based, and LLM-based — are evaluated on the frozen hold-out for accuracy, false-negative rate, subgroup equity gaps, and calibration error. Isotonic regression is fit only on development data.
 
 **Checked, not just built**
-A frozen evaluation contract ensures that extractors and screeners are scored once on the same 500 patients, without relabeling gold.
-The precise extractor is validated against gold labels on a fresh 400‑patient draw, and the synthetic cohort is reproducible byte‑for‑byte (`--check-only`).
-The test suite covers generation bounds, extractor citations, EGFR/eGFR traps, calibration, equity metrics, template vs precise screening, and mocked LLM extraction.
+- Frozen evaluation contract: extractors and screeners are scored once on the same 500 patients, without relabeling gold.
+- Precise extractor validated against gold labels on a fresh 400-patient draw.
+- Synthetic cohort is reproducible byte-for-byte (`--check-only`).
+- Test suite covers generation bounds, extractor citations, EGFR/eGFR traps, calibration, equity metrics, template vs precise screening, and mocked LLM extraction.
 
 **Honest about failures**
-ProtoScreen documents where screeners break, including the FDA‑noted **template problem**, where binary disease flags (CKD, obesity) silently replace numeric thresholds (eGFR ranges, BMI cutoffs), producing subgroup FNR gaps even in a race‑blind generator.
-It also surfaces calibration errors from fixed confidence schedules and shows how isotonic regression corrects them.
+ProtoScreen documents the FDA-noted template problem, where binary disease flags (CKD, obesity) silently replace numeric thresholds (eGFR ranges, BMI cutoffs) and produce large false-negative rates even in a race-blind generator. It also shows calibration errors from fixed confidence schedules and how isotonic regression corrects them.
 
 **What’s included**
-- Synthetic cohort generator (3,500 patients, reproducible seeds)
-- Three original SGLT2‑style protocols (HF, CKD, T2D)
-- Rule‑based and LLM extractors with citation validation
-- Precise vs template screening paths for equity and calibration analysis
-- Frozen 500‑patient hold‑out set for reproducible model scoring
-- Full evaluation harness: accuracy, FNR, equity gaps, calibration, isotonic regression
-- Development‑only LLM prompt‑tuning workflow
-- Optional second‑model (LLM2) comparison on the frozen hold‑out
-- Approval‑gated CLI, FastMCP server, and a polished Streamlit demo
-- Schema‑validated inputs, strict Pydantic outputs, and reproducible reports
+- Synthetic cohort generator (3,500 patients, fixed seed)
+- Three original SGLT2-style protocols (HF, CKD, T2D)
+- Rule-based and LLM extractors with exact-span citation validation
+- Precise vs template screening paths
+- Frozen 500-patient hold-out for reproducible scoring
+- Full evaluation harness (accuracy, FNR, equity gaps, ECE, isotonic calibration)
+- Development-only LLM prompt-tuning workflow
+- Optional second-model (LLM2) comparison
+- Approval-gated CLI, FastMCP server, and Streamlit demo
+- Schema-validated inputs and strict Pydantic outputs
 
 **Why synthetic?**
-ProtoScreen uses synthetic patients only - controlled logits, fixed seeds, and no real PHI - so protocol logic, extraction reliability, and equity gaps can be studied without clinical data access or privacy constraints.
+Synthetic patients only (controlled logits, fixed seeds, no real PHI) so protocol logic, extraction reliability, and equity gaps can be studied without clinical data access or privacy constraints.
 
-**Tech:** Python · Synthetic cohort generation · Protocol parsing · Calibration/ECE · Equity metrics · Reliability analysis · MCP · Streamlit · GitHub Actions · pytest
+**Tech:** Python · Synthetic cohort generation · Protocol parsing · Calibration/ECE · Equity metrics · MCP · Streamlit · GitHub Actions · pytest
 
 ### 🩺 LeftOut: see who clinical trials shut out
 **[Live app](https://leftout.amplify.app/) · [Repository](https://github.com/efchea1/trial-eligibility-lens)** · Built for the AWS Amplify Your Ideas hackathon
